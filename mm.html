@@ -110,7 +110,8 @@ function liquidarFinal(){
   $('fin2')&&($('final').value=$('fin2').value);
   liquidarNow();
 }
-function salir(){ location.href='https://casino-x.example/lobby'; }
+// Lobby del casino elegido: ?lobby=https://tu-casino/lobby, si no, la pagina anterior, si no, el lobby local
+function salir(){ var q=new URLSearchParams(location.search).get('lobby'); location.href=(q&&/^https?:\/\//i.test(q))?q:(document.referrer||BASE+'/lobby'); }
 init();
 if(AUTO)cerrarModalYJugar();
 // periodically sync credit display from input
